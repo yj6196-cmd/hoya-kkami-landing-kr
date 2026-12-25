@@ -71,15 +71,18 @@ kr: { status: "sale", url: "https://yj6196.upaper.kr/content/1234469", upaperId:
 
 ```
 hoya-kkami-landing-kr/
-├── index.html          ← 5단 서사: 히어로 → 왜 부모님이 좋아할까요 → 조선 민화 → 시리즈(5세트 탭) → 책 정보/CTA
-├── style.css           ← 모바일 퍼스트 반응형 (390px 기준 → 760px 이상 데스크톱) + 세트 탭·헤더·준비 중 카드
+├── index.html          ← 6단 서사: 히어로 → 왜 부모님이 좋아할까요 → 조선 민화 → 시리즈(5세트 탭) → 책 정보 → FAQ/CTA + JSON-LD(BookSeries·FAQPage)
+├── style.css           ← 모바일 퍼스트 반응형 (390px 기준 → 760px 이상 데스크톱) + 세트 탭·헤더·준비 중 카드 + FAQ 아코디언
 ├── app.js              ← data/books.js로 세트 탭·세트 패널·카드·구매 버튼 렌더, ?set=N·세트 링크 복사·대표 버튼·링크 복사
 ├── data/books.js       ← 구매 링크·판매 상태·세트 구조 단일 원본 (승인 시 여기만 수정)
+├── robots.txt          ← 전체 공개(Allow: /) + AI 크롤러(GPTBot·OAI-SearchBot·ChatGPT-User·PerplexityBot·Google-Extended·ClaudeBot·Claude-SearchBot·Claude-User) 허용 + Sitemap
+├── sitemap.xml         ← / · ?set=1 · ?set=2 (canonical Vercel 기준)
 ├── assets/             ← 표지 1~7권·컬러링북(Vol. 1·Vol. 2 새 까미 표지), 민화 수록면 4장, 한지 배경 3종
 ├── og.jpg              ← 공유 미리보기 1200×630
 ├── favicon.svg · .nojekyll
 └── tools/
     ├── build_assets.py ← 표지·민화 리사이즈, 한지 배경·og.jpg 생성
+    ├── build_geo_jsonld.py ← FAQ 화면 텍스트를 그대로 읽어 BookSeries·FAQPage JSON-LD 생성, `--check`로 100% 일치 검증
     └── shot.py         ← Playwright 모바일(390×844)·데스크톱(1280×900) 렌더 검증 — 기본·?set=1·?set=2 + 링크 점검
 ```
 
@@ -90,14 +93,30 @@ hoya-kkami-landing-kr/
 3. **책 속 진짜 조선 민화** (딥그린) — 호작도·십장생도·초충도·본문 펼침면, 국립중앙박물관 공공누리 제1유형 출처 표기
 4. **시리즈 한눈에 보기** — 상단 세트 탭(`전체 보기`·`세트 1`·`세트 2`·`세트 3~5 예정`)과 세트별 헤더(`SET 01 · 1~4권 + 컬러링북 Vol. 1` · `이 세트와 함께 칠하는 컬러링북 Vol. 1` · `이 세트 링크 복사`). 세트 1은 01~04권 + 컬러링북 Vol. 1 카드 5장, 세트 2는 05~07권 카드 + 08권·컬러링북 Vol. 2 `출간 준비 중` 자리 표시 카드, 세트 3~5는 `곧 만나요` 안내. 카드마다 국내(유페이퍼) 버튼/승인 대기 배지, 해외 Amazon Kindle·Paperback 버튼, 전용 웹서고 플립북 미리보기 링크
 5. **책 정보 & 구매 안내** — 정보 표(세트 구성 · `Amazon KDP 영어판 전자책 1~7권 · 종이책(페이퍼백) 1~3권`), 구매 안내(세트 링크 안내 포함), AI 협업 안내(ChatGPT & Pickle AI)
-6. **마무리 CTA** — `유페이퍼에서 바로 구매` · `전용 웹서고에서 플립북 미리보기` · `링크 복사`
-7. **하단 고정 바** — `플립북 미리보기` · `유페이퍼 구매 4,900원` · `링크 복사`
+6. **자주 묻는 질문 (FAQ)** — `<details>/<summary>` 아코디언 6개(Q1 열림이 기본값): 적합 연령 · 영·한 원고 구성 · 조선 민화 수록 · 컬러링북 짝 · AI 협업 · 구매처
+7. **마무리 CTA** — `유페이퍼에서 바로 구매` · `전용 웹서고에서 플립북 미리보기` · `링크 복사`
+8. **하단 고정 바** — `플립북 미리보기` · `유페이퍼 구매 4,900원` · `링크 복사`
+
+## GEO 세팅 (AI 검색·구조화 데이터)
+
+| 파일 | 내용 |
+|---|---|
+| `index.html` `#geo-jsonld` | `<script type="application/ld+json">` `@graph` — **BookSeries**(이윤정 · inLanguage ko/en · `audience` 만 3~5세 · `hasPart` 10개) + **FAQPage**(FAQ 6개 질문·답변, 화면 텍스트와 100% 동일) |
+| `hasPart` 1~7권 + 컬러링북 Vol. 1 | 실제 라이브 확인한 Amazon ASIN URL·가격(Kindle $2.99 / Paperback $9.99) · 2권은 유페이퍼 `1233785` 4,900원 offer 포함 · ISBN·출간일(Amazon 기준) |
+| `hasPart` 8권 · 컬러링북 Vol. 2 | 출간 전(`published:false`)이라 **URL·offers 없이** `creativeWorkStatus: "출간 준비 중 (unpublished)"`만 — 가짜 URL 금지 |
+| `robots.txt` | `User-agent: *` `Allow: /` + GPTBot · OAI-SearchBot · ChatGPT-User · PerplexityBot · Google-Extended · ClaudeBot · Claude-SearchBot · Claude-User 허용 + `Sitemap:` |
+| `sitemap.xml` | `https://hoya-kkami-landing-kr.vercel.app/` · `/?set=1` · `/?set=2` (lastmod 2026-12-25) |
+| `meta description` · `canonical` · `og:*` | 만 3~5세·200~400단어·국립중앙박물관 민화·가격·5세트 20권을 앞세우고, `og:image:type`·`twitter:image:alt`·`robots(max-image-preview:large)` 추가 |
+
+- **FAQ 문구를 고치면** `python3 tools/build_geo_jsonld.py` 로 JSON-LD를 다시 만들고 `--check`로 일치를 확인합니다. (FAQPage는 index.html의 `<details class="faq-item">` 텍스트를 직접 읽어 생성)
+- **유페이퍼 판매가 열리거나 새 권이 나오면** `data/books.js`와 함께 `tools/build_geo_jsonld.py`의 `BOOKS`도 맞춰 주세요(offer 추가). 판매 상태만 바뀌고 링크가 없으면 JSON-LD에는 넣지 않습니다.
 
 ## 다시 빌드 · 검증
 
 ```bash
 cd /workspace/hoya-kkami-landing-kr/tools
 python3 build_assets.py                      # assets/·og.jpg 재생성 (원본 자산은 detail_page_kr·6~7권 완성본·새 컬러링북 표지)
+python3 build_geo_jsonld.py --check          # GEO JSON-LD: FAQ 화면 텍스트 = FAQPage 100% 일치 확인 (고친 뒤에는 --check 없이 실행)
 LD_LIBRARY_PATH=/workspace/.local/browser-libs/usr/lib/x86_64-linux-gnu:/workspace/.local/lib/nspr/usr/lib/x86_64-linux-gnu \
   python3 shot.py /workspace/hoya-kkami-landing-kr/index.html /workspace/downloads/hoya-kkami-landing-verify/local
 # 기본(전체 보기) · ?set=1 · ?set=2 모바일 390px + 데스크톱 1280px — 탭 줄바꿈·가로 넘침·콘솔 오류 0 확인
@@ -105,6 +124,7 @@ LD_LIBRARY_PATH=/workspace/.local/browser-libs/usr/lib/x86_64-linux-gnu:/workspa
 
 ## 변경 기록
 
+- **2026-12-25 (3)** — **GEO 세팅 추가·재배포**. FAQ 6개(`<details>/<summary>` 아코디언, 한지 크림·딥그린·테라코타) · JSON-LD `BookSeries`+`FAQPage`(`#geo-jsonld`, `tools/build_geo_jsonld.py`) · `robots.txt`(AI 크롤러 허용) · `sitemap.xml`(`/`·`?set=1`·`?set=2`) · `meta description`·`canonical`·`og:*` 정교화. `라임` 잔재 정리(`3박자 리듬`), 정보 표 쪽수 `21~23쪽`→`20~23쪽`(books.js의 20쪽 1권과 일치).
 - **2026-12-25 (2)** — **5세트(동화 4권 + 컬러링북 1권) 탭 구조로 개편·재배포**. `?set=1`·`?set=2` 바로가기(탭 활성 + 세트 자리로 스크롤), 세트별 헤더·`이 세트 링크 복사`, 세트 2에 8권·컬러링북 Vol. 2 `출간 준비 중` 자리 표시 카드, 세트 3~5 `예정`/`곧 만나요`, `books.js` 한 항목 추가만으로 자동 확장. **컬러링북 Vol. 1·Vol. 2 새 까미 표지 확정 반영**(`assets/coloring_vol1_kkami.jpg`·`assets/coloring_vol2_kkami.jpg`).
 - **2026-12-25** — 최초 제작·배포. 국내 클릭형 랜딩 페이지(1~7권+컬러링북 Vol. 1), 유페이퍼 판매 중 2권 활성 버튼·나머지 승인 대기 배지, Amazon 실제 Live ASIN 링크, 전용 웹서고 플립북 미리보기·링크 복사, og.jpg.
 - 같은 날 기존 통이미지(`hoho-kkami-world/00_Project_Master/detail_page_kr/`)의 05 섹션 문구 `종이책(페이퍼백) 1~2권` → `1~3권`으로 수정해 재렌더(3권 페이퍼백 `B0HXD5CFLN` Live 반영).

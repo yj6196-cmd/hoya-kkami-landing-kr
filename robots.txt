@@ -1,0 +1,31 @@
+# 《호야와 까미의 작은 세상》 — 국내 랜딩 페이지 (GEO)
+# AI 검색·답변 크롤러를 포함해 모든 크롤러에 전체 공개합니다.
+User-agent: *
+Allow: /
+
+# AI 크롤러 허용 (OpenAI · Perplexity · Google AI · Anthropic)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+Sitemap: https://hoya-kkami-landing-kr.vercel.app/sitemap.xml

@@ -506,6 +506,53 @@ ul{list-style:none;}
   .ai-box p{font-size:15.5px;}
 }
 
+/* ───────── 자주 묻는 질문 (FAQ) ───────── */
+.sec-faq{background:var(--cream) url(assets/bg_cream.jpg) center/cover no-repeat;border-top:1px solid var(--hair);}
+.faq{margin-top:28px;display:flex;flex-direction:column;gap:10px;}
+.faq-item{
+  background:rgba(255,252,244,.92);border:1px solid rgba(184,139,74,.55);border-radius:16px;
+  box-shadow:0 3px 10px rgba(96,66,24,.06), inset 0 0 0 2px rgba(255,255,255,.55);
+  overflow:hidden;transition:border-color .15s ease, box-shadow .15s ease;
+}
+.faq-item summary{
+  position:relative;display:flex;align-items:flex-start;gap:12px;
+  min-height:54px;padding:14px 44px 14px 14px;cursor:pointer;list-style:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary:hover{background:rgba(246,236,215,.45);}
+.faq-num{
+  flex:0 0 30px;height:30px;border-radius:50%;background:var(--green);border:1px solid #C9A05C;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.02em;color:#F1DFC0;line-height:1;
+  transition:background .15s ease, border-color .15s ease;
+}
+.faq-q{
+  flex:1;min-width:0;padding-top:2px;
+  font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.45;
+  letter-spacing:-.012em;color:var(--green);word-break:keep-all;
+}
+.faq-item summary::after{
+  content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-6px;
+  border-right:2px solid var(--terra);border-bottom:2px solid var(--terra);
+  transform:rotate(45deg);transition:transform .2s ease, margin-top .2s ease;
+}
+.faq-item[open]{border-color:rgba(200,92,60,.55);box-shadow:0 6px 16px rgba(96,66,24,.10), inset 0 0 0 2px rgba(255,255,255,.6);}
+.faq-item[open] summary .faq-num{background:var(--terra);border-color:#E3A48F;color:#FFF7EC;}
+.faq-item[open] summary::after{transform:rotate(-135deg);margin-top:-2px;}
+.faq-a{padding:2px 18px 17px 56px;}
+.faq-a p{font-size:14.5px;line-height:1.8;color:var(--ink);word-break:keep-all;}
+.faq-a p + p{margin-top:8px;}
+.faq-a b{color:var(--green);font-weight:700;}
+@media (min-width:760px){
+  .faq{margin-top:36px;gap:12px;}
+  .faq-item summary{gap:16px;padding:18px 56px 18px 20px;}
+  .faq-num{flex-basis:34px;height:34px;font-size:12.5px;}
+  .faq-q{font-size:19px;padding-top:3px;}
+  .faq-a{padding:4px 28px 22px 70px;}
+  .faq-a p{font-size:16.5px;}
+}
+
 /* ───────── 마무리 CTA ───────── */
 .cta{
   padding:56px 0 60px;background:linear-gradient(160deg,#224434 0%,#1B372B 55%,#152B22 100%);
