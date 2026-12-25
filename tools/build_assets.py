@@ -35,6 +35,9 @@ SOURCES = {
     "cover_06.jpg": os.path.join(PROJ, "10_Book_06/output/2026-12-19-Book06-완성본-페이지/00_cover_front.jpg"),
     "cover_07.jpg": os.path.join(PROJ, "11_Book_07/output/2026-12-18-Book07-완성본-페이지/00_cover_front.jpg"),
     "coloring_vol1.jpg": os.path.join(DP, "coloring_vol1_kr_cover.jpg"),
+    # 2026-12-25 확정: 새 까미 표지 (Vol. 1·Vol. 2 국내 유페이퍼판 한글 표지)
+    "coloring_vol1_kkami.jpg": os.path.join(PROJ, "coloring_book/vol_01/output/cover_kkami_fix/01_cover_front_kkami_fixed.png"),
+    "coloring_vol2_kkami.jpg": os.path.join(PROJ, "coloring_book/vol_02/output/cover_kkami_fix/01b_vol02_kr_cover_upaper_kkami_fixed.png"),
     "p32_hojakdo_b05.jpg": os.path.join(DP, "p32_hojakdo_b05.jpg"),
     "p33_sipjangsaeng_b04.jpg": os.path.join(DP, "p33_sipjangsaeng_b04.jpg"),
     "p34_chochungdo_b04.jpg": os.path.join(DP, "p34_chochungdo_b04.jpg"),
@@ -44,6 +47,7 @@ SIZES = {
     "cover_01.jpg": 760, "cover_02.jpg": 760, "cover_03.jpg": 760, "cover_04.jpg": 760,
     "cover_05.jpg": 760, "cover_06.jpg": 760, "cover_07.jpg": 760,
     "coloring_vol1.jpg": 760,
+    "coloring_vol1_kkami.jpg": 760, "coloring_vol2_kkami.jpg": 760,
     "p32_hojakdo_b05.jpg": 760, "p33_sipjangsaeng_b04.jpg": 760,
     "p34_chochungdo_b04.jpg": 760, "spread_b05_p4-5.jpg": 760,
 }

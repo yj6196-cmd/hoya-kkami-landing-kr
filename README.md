@@ -3,6 +3,21 @@
 한·영 이중언어 그림동화 **1~7권 + 《호야와 친구들》 컬러링북 Vol. 1**의 국내 출판·판매용 **클릭형 HTML 랜딩 페이지**입니다.
 `hoho-kkami-world/00_Project_Master/detail_page_kr/`의 한지·딥그린·골드·테라코타 디자인과 5단 서사 구조를 모바일 퍼스트 반응형 웹으로 옮기고, **실제로 확인한 유페이퍼·Amazon KDP 구매 링크**를 연결했습니다.
 
+## 5세트 구조 (20권 = 동화 4권 + 컬러링북 1권 × 5세트)
+
+| 세트 | 동화 | 컬러링북 | 상태 |
+|---|---|---|---|
+| **세트 1** | 1~4권 | Vol. 1 | ✅ 출간 (컬러링북 Vol. 1은 승인 대기) |
+| **세트 2** | 5~8권 | Vol. 2 | 5~7권 출간 · **8권·Vol. 2는 `출간 준비 중` 카드** |
+| 세트 3 | 9~12권 | Vol. 3 | `예정` (탭에 표시) |
+| 세트 4 | 13~16권 | Vol. 4 | `예정` |
+| 세트 5 | 17~20권 | Vol. 5 | `예정` |
+
+- 라인업 섹션 상단의 **세트 탭** — `전체 보기` / `세트 1 · 1~4권 + Vol. 1` / `세트 2 · 5~8권 + Vol. 2` / `세트 3~5 예정` (모바일은 옆으로 넘기는 가로 스크롤, 데스크톱은 한 줄)
+- **바로가기 주소**: `?set=1` → `https://hoya-kkami-landing-kr.vercel.app/?set=1`, `?set=2` → `…/?set=2` (열면 그 세트 탭이 켜지고 세트 자리로 스크롤). 각 세트 헤더의 **「이 세트 링크 복사」** 버튼이 `https://hoya-kkami-landing-kr.vercel.app/?set=N` 을 복사합니다.
+- **새 권을 추가하려면** `data/books.js` 의 `books` 배열에 항목을 넣고 `published: false` 를 지우면(또는 `true`) 세트 탭·헤더·카드·구매 버튼이 자동으로 늘어납니다. 8권·Vol. 2는 이미 `published: false` 항목이라, 출간되면 그 줄만 지우거나 구매 링크를 넣으면 됩니다.
+- `data/books.js` 의 `series: { totalBooks: 20, setSize: 4, totalSets: 5 }` 가 시리즈 범위입니다.
+
 ## 주소
 
 | 구분 | 주소 |
@@ -26,10 +41,12 @@
 | 06 《달님에게 보내는 편지》 | 승인 대기 중 (도서번호 1236864) | [B0HWZ5GVVB](https://www.amazon.com/dp/B0HWZ5GVVB) $2.99 | 준비 중 |
 | 07 《호야의 작은 씨앗》 | 승인 대기 중 (도서번호 1236395) | [B0HTXF4NPV](https://www.amazon.com/dp/B0HTXF4NPV) $2.99 | 준비 중 |
 | 《호야와 친구들》 컬러링북 Vol. 1 | 승인 대기 중 (도서번호 1235699) | — (종이책만) | [B0HWC8CDPY](https://www.amazon.com/dp/B0HWC8CDPY) $9.99 |
+| 08 《까미는 날고 호야는 달려요》 | `출간 준비 중` 카드 (`published: false`) | 출간 준비 중 | 출간 준비 중 |
+| 《호야와 친구들》 컬러링북 Vol. 2 | `출간 준비 중` 카드 (`published: false`, 새 까미 표지 적용) | — | — |
 
 - 유페이퍼 2권 `https://yj6196.upaper.kr/content/1233785` 판매 중, 나머지 권은 `승인대기`(4·5·6·7권은 12-25 판권 보강 후 재신청).
-- 컬러링북 Vol. 2 → `출간 준비 중` (라인업 아래 문구).
 - 해외 출간 문구: `Amazon KDP 영어판 전자책 1~7권 · 종이책(페이퍼백) 1~3권`.
+- 컬러링북 표지(2026-12-25 확정, 새 까미): Vol. 1 `assets/coloring_vol1_kkami.jpg` · Vol. 2 `assets/coloring_vol2_kkami.jpg` (기존 `coloring_vol1.jpg` 는 덮어쓰지 않고 남겨 둠).
 - 모든 아마존 링크는 공개 페이지 HTTP 200과 실제 책 제목을 확인한 ASIN만 넣었습니다.
 
 ## 유페이퍼 승인이 나면 — `data/books.js` 한 줄 교체
@@ -54,16 +71,16 @@ kr: { status: "sale", url: "https://yj6196.upaper.kr/content/1234469", upaperId:
 
 ```
 hoya-kkami-landing-kr/
-├── index.html          ← 5단 서사: 히어로 → 왜 부모님이 좋아할까요 → 조선 민화 → 시리즈 1~7권+컬러링북 → 책 정보/CTA
-├── style.css           ← 모바일 퍼스트 반응형 (390px 기준 → 760px 이상 데스크톱)
-├── app.js              ← data/books.js로 라인업 카드·구매 버튼 렌더, 대표 버튼 연결, 링크 복사
-├── data/books.js       ← 구매 링크·판매 상태 단일 원본 (승인 시 여기만 수정)
-├── assets/             ← 표지 1~7권·컬러링북(국내판), 민화 수록면 4장, 한지 배경 3종
+├── index.html          ← 5단 서사: 히어로 → 왜 부모님이 좋아할까요 → 조선 민화 → 시리즈(5세트 탭) → 책 정보/CTA
+├── style.css           ← 모바일 퍼스트 반응형 (390px 기준 → 760px 이상 데스크톱) + 세트 탭·헤더·준비 중 카드
+├── app.js              ← data/books.js로 세트 탭·세트 패널·카드·구매 버튼 렌더, ?set=N·세트 링크 복사·대표 버튼·링크 복사
+├── data/books.js       ← 구매 링크·판매 상태·세트 구조 단일 원본 (승인 시 여기만 수정)
+├── assets/             ← 표지 1~7권·컬러링북(Vol. 1·Vol. 2 새 까미 표지), 민화 수록면 4장, 한지 배경 3종
 ├── og.jpg              ← 공유 미리보기 1200×630
 ├── favicon.svg · .nojekyll
 └── tools/
     ├── build_assets.py ← 표지·민화 리사이즈, 한지 배경·og.jpg 생성
-    └── shot.py         ← Playwright 모바일(390×844)·데스크톱(1280×900) 렌더 검증 + 링크 점검
+    └── shot.py         ← Playwright 모바일(390×844)·데스크톱(1280×900) 렌더 검증 — 기본·?set=1·?set=2 + 링크 점검
 ```
 
 ### 페이지 구성
@@ -71,8 +88,8 @@ hoya-kkami-landing-kr/
 1. **히어로** — `영어로 읽고, 한국의 멋을 만나요` · 만 3~5세/한·영 이중언어/국립중앙박물관 민화 배지 · 1~7권 표지(모바일: 옆으로 넘기는 스트립 / 데스크톱: 부채꼴) · 대표 유페이퍼 구매 버튼
 2. **왜 부모님이 좋아할까요?** — 3가지 포인트
 3. **책 속 진짜 조선 민화** (딥그린) — 호작도·십장생도·초충도·본문 펼침면, 국립중앙박물관 공공누리 제1유형 출처 표기
-4. **시리즈 한눈에 보기** — 01~07권 + 컬러링북 Vol. 1 카드 8장. 카드마다 국내(유페이퍼) 버튼/승인 대기 배지, 해외 Amazon Kindle·Paperback 버튼, 전용 웹서고 플립북 미리보기 링크
-5. **책 정보 & 구매 안내** — 정보 표(`Amazon KDP 영어판 전자책 1~7권 · 종이책(페이퍼백) 1~3권`), 구매 안내, AI 협업 안내(ChatGPT & Pickle AI)
+4. **시리즈 한눈에 보기** — 상단 세트 탭(`전체 보기`·`세트 1`·`세트 2`·`세트 3~5 예정`)과 세트별 헤더(`SET 01 · 1~4권 + 컬러링북 Vol. 1` · `이 세트와 함께 칠하는 컬러링북 Vol. 1` · `이 세트 링크 복사`). 세트 1은 01~04권 + 컬러링북 Vol. 1 카드 5장, 세트 2는 05~07권 카드 + 08권·컬러링북 Vol. 2 `출간 준비 중` 자리 표시 카드, 세트 3~5는 `곧 만나요` 안내. 카드마다 국내(유페이퍼) 버튼/승인 대기 배지, 해외 Amazon Kindle·Paperback 버튼, 전용 웹서고 플립북 미리보기 링크
+5. **책 정보 & 구매 안내** — 정보 표(세트 구성 · `Amazon KDP 영어판 전자책 1~7권 · 종이책(페이퍼백) 1~3권`), 구매 안내(세트 링크 안내 포함), AI 협업 안내(ChatGPT & Pickle AI)
 6. **마무리 CTA** — `유페이퍼에서 바로 구매` · `전용 웹서고에서 플립북 미리보기` · `링크 복사`
 7. **하단 고정 바** — `플립북 미리보기` · `유페이퍼 구매 4,900원` · `링크 복사`
 
@@ -80,12 +97,14 @@ hoya-kkami-landing-kr/
 
 ```bash
 cd /workspace/hoya-kkami-landing-kr/tools
-python3 build_assets.py                      # assets/·og.jpg 재생성 (원본 자산은 detail_page_kr·6~7권 완성본)
+python3 build_assets.py                      # assets/·og.jpg 재생성 (원본 자산은 detail_page_kr·6~7권 완성본·새 컬러링북 표지)
 LD_LIBRARY_PATH=/workspace/.local/browser-libs/usr/lib/x86_64-linux-gnu:/workspace/.local/lib/nspr/usr/lib/x86_64-linux-gnu \
   python3 shot.py /workspace/hoya-kkami-landing-kr/index.html /workspace/downloads/hoya-kkami-landing-verify/local
+# 기본(전체 보기) · ?set=1 · ?set=2 모바일 390px + 데스크톱 1280px — 탭 줄바꿈·가로 넘침·콘솔 오류 0 확인
 ```
 
 ## 변경 기록
 
+- **2026-12-25 (2)** — **5세트(동화 4권 + 컬러링북 1권) 탭 구조로 개편·재배포**. `?set=1`·`?set=2` 바로가기(탭 활성 + 세트 자리로 스크롤), 세트별 헤더·`이 세트 링크 복사`, 세트 2에 8권·컬러링북 Vol. 2 `출간 준비 중` 자리 표시 카드, 세트 3~5 `예정`/`곧 만나요`, `books.js` 한 항목 추가만으로 자동 확장. **컬러링북 Vol. 1·Vol. 2 새 까미 표지 확정 반영**(`assets/coloring_vol1_kkami.jpg`·`assets/coloring_vol2_kkami.jpg`).
 - **2026-12-25** — 최초 제작·배포. 국내 클릭형 랜딩 페이지(1~7권+컬러링북 Vol. 1), 유페이퍼 판매 중 2권 활성 버튼·나머지 승인 대기 배지, Amazon 실제 Live ASIN 링크, 전용 웹서고 플립북 미리보기·링크 복사, og.jpg.
 - 같은 날 기존 통이미지(`hoho-kkami-world/00_Project_Master/detail_page_kr/`)의 05 섹션 문구 `종이책(페이퍼백) 1~2권` → `1~3권`으로 수정해 재렌더(3권 페이퍼백 `B0HXD5CFLN` Live 반영).

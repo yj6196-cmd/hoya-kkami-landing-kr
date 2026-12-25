@@ -2,6 +2,14 @@
    《호야와 까미의 작은 세상》 국내 클릭형 랜딩 페이지 — 구매 링크·판매 상태 데이터
    기준일: 2026-12-25 (이 파일 하나만 고치면 페이지 전체가 바로 바뀝니다)
 
+   ■ 세트 구조 (20권 = 5세트 · 세트마다 동화 4권 + 컬러링북 1권)
+     · 세트 1 : 1~4권 + 컬러링북 Vol. 1
+     · 세트 2 : 5~8권 + 컬러링북 Vol. 2   (8권·Vol. 2 는 아직 published:false → "출간 준비 중" 카드)
+     · 세트 3~5 : 9~12권+Vol. 3 / 13~16권+Vol. 4 / 17~20권+Vol. 5  (탭에 "예정"으로 표시)
+     · 새 권이 출간되면 books 배열에 항목을 추가하고 published 를 true 로 (또는 줄을 지우면) 바꾸면
+       세트 탭·세트 헤더·카드·구매 버튼이 자동으로 만들어집니다.
+     · `set` 을 적지 않아도 동화는 번호(no)로 4권씩 자동 배정, 컬러링북은 vol 로 배정됩니다.
+
    ■ 유페이퍼 판매 승인이 나면 (한 줄 교체)
      kr: { status: "pending", ... }  →  kr: { status: "sale", url: "https://yj6196.upaper.kr/content/도서번호", price: "4,900원" }
      · 지금 "sale" 은 2권 하나뿐입니다 (https://yj6196.upaper.kr/content/1233785).
@@ -15,10 +23,13 @@
 window.HOYA_DATA = {
   updated: "2026-12-25",
   bookshelf: "https://hoya-kkami-bookshelf.vercel.app/",
+  /* 시리즈 구성: 전 20권 · 한 세트 = 동화 4권 + 컬러링북 1권 · 전 5세트 */
+  series: { totalBooks: 20, setSize: 4, totalSets: 5 },
   books: [
     {
       id: "01",
       no: "01",
+      set: 1,
       ko: "호야와 까미의 첫 만남",
       en: "Hoya Meets Kkami",
       theme: "우정",
@@ -34,6 +45,7 @@ window.HOYA_DATA = {
     {
       id: "02",
       no: "02",
+      set: 1,
       ko: "호야, 용기를 내다",
       en: "Hoya Finds His Courage",
       theme: "용기",
@@ -49,6 +61,7 @@ window.HOYA_DATA = {
     {
       id: "03",
       no: "03",
+      set: 1,
       ko: "소나무 언덕 너머",
       en: "Beyond the Pine Hill",
       theme: "모험",
@@ -64,6 +77,7 @@ window.HOYA_DATA = {
     {
       id: "04",
       no: "04",
+      set: 1,
       ko: "호야의 커다란 눈물",
       en: "Hoya's Big Tears",
       theme: "감정",
@@ -77,8 +91,28 @@ window.HOYA_DATA = {
       paperback: { status: "soon", label: "Coming Soon" }
     },
     {
+      id: "cb",
+      type: "coloring",
+      vol: 1,
+      set: 1,
+      no: "COLORING",
+      ko: "호야와 친구들 컬러링북 Vol. 1",
+      en: "Hoya & Friends: Coloring Book Vol. 1",
+      theme: "컬러링북",
+      themeEn: "1~4권 연계",
+      desc: "1~4권에 나온 여섯 친구 — 호야·까미·투리·아롱·학이·청이 — 를 직접 색칠해 보세요. 한 장마다 ‘엄마와 함께하는 한 줄 대화’와 민화 부록 3점이 들어 있어요.",
+      meta: "도안 16개 · A4 24쪽 풀컬러 PDF 워크북",
+      cover: "assets/coloring_vol1_kkami.jpg",
+      coverFit: "contain",
+      preview: "https://hoya-kkami-bookshelf.vercel.app/?book=cb&view=1",
+      kr: { status: "pending", upaperId: "1235699", price: "4,900원" },
+      kindle: null,
+      paperback: { asin: "B0HWC8CDPY", price: "$9.99" }
+    },
+    {
       id: "05",
       no: "05",
+      set: 2,
       ko: "무지개를 먹고 싶은 호랑이",
       en: "Hoya Wants to Eat a Rainbow",
       theme: "색깔",
@@ -94,6 +128,7 @@ window.HOYA_DATA = {
     {
       id: "06",
       no: "06",
+      set: 2,
       ko: "달님에게 보내는 편지",
       en: "A Letter to the Moon",
       theme: "상상력",
@@ -109,6 +144,7 @@ window.HOYA_DATA = {
     {
       id: "07",
       no: "07",
+      set: 2,
       ko: "호야의 작은 씨앗",
       en: "Hoya's Tiny Seed",
       theme: "인내",
@@ -122,20 +158,41 @@ window.HOYA_DATA = {
       paperback: { status: "preparing", label: "준비 중" }
     },
     {
-      id: "cb",
-      no: "COLORING",
-      ko: "호야와 친구들 컬러링북 Vol. 1",
-      en: "Hoya & Friends: Coloring Book Vol. 1",
-      theme: "컬러링북",
-      themeEn: "1~4권 연계",
-      desc: "1~4권에 나온 여섯 친구 — 호야·까미·투리·아롱·학이·청이 — 를 직접 색칠해 보세요. 한 장마다 ‘엄마와 함께하는 한 줄 대화’와 민화 부록 3점이 들어 있어요.",
-      meta: "도안 16개 · A4 24쪽 풀컬러 PDF 워크북",
-      cover: "assets/coloring_vol1.jpg",
-      coverFit: "contain",
-      preview: "https://hoya-kkami-bookshelf.vercel.app/?book=cb&view=1",
-      kr: { status: "pending", upaperId: "1235699", price: "4,900원" },
+      id: "08",
+      no: "08",
+      set: 2,
+      published: false,          /* ★ 출간되면 이 줄을 지우거나 true 로 — 카드·구매 버튼이 자동 활성화 */
+      ko: "까미는 날고 호야는 달려요",
+      en: "Kkami Flies, Hoya Runs",
+      theme: "다양성",
+      themeEn: "Respect",
+      desc: "까미는 날고 호야는 달려요. 서로 다른 능력은 부족함이 아니라 다른 방식의 힘이라는 것을 배우는 이야기예요.",
+      meta: "8.5×8.5 in · 23쪽",
+      cover: null,
+      preview: null,
+      kr: null,
       kindle: null,
-      paperback: { asin: "B0HWC8CDPY", price: "$9.99" }
+      paperback: null
+    },
+    {
+      id: "cb2",
+      type: "coloring",
+      vol: 2,
+      set: 2,
+      no: "COLORING",
+      published: false,          /* ★ 출간되면 이 줄을 지우거나 true 로 */
+      ko: "호야와 친구들 컬러링북 Vol. 2",
+      en: "Hoya & Friends: Coloring Book Vol. 2",
+      theme: "컬러링북",
+      themeEn: "5~8권 연계",
+      desc: "5~8권의 친구들 — 토비·다람이·부리·아롱이 — 와 호야·까미를 직접 색칠해 보세요. 16도안으로 준비 중이에요.",
+      meta: "도안 16개 · 5~8권 편 · 출간 준비 중",
+      cover: "assets/coloring_vol2_kkami.jpg",
+      coverFit: "contain",
+      preview: null,
+      kr: null,
+      kindle: null,
+      paperback: null
     }
   ]
 };
